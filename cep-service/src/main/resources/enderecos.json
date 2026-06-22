@@ -1,0 +1,22 @@
+[
+  { "cep": "01001-000", "logradouro": "Rua XV de Novembro", "bairro": "Copacabana", "numero": 2249, "cidade": "Florianópolis", "estado": "SP" },
+  { "cep": "20040-020", "logradouro": "Avenida Brasil", "bairro": "Boa Viagem", "numero": 2677, "cidade": "Porto Alegre", "estado": "BA" },
+  { "cep": "50010-010", "logradouro": "Travessa das Palmeiras", "bairro": "Copacabana", "numero": 7579, "cidade": "Recife", "estado": "CE" },
+  { "cep": "80010-010", "logradouro": "Rua das Acácias", "bairro": "Batel", "numero": 6856, "cidade": "Belo Horizonte", "estado": "SP" },
+  { "cep": "01310-100", "logradouro": "Avenida Atlântica", "bairro": "Jardim Primavera", "numero": 7107, "cidade": "São Paulo", "estado": "AM" },
+  { "cep": "80240-000", "logradouro": "Travessa das Palmeiras", "bairro": "Zona Norte", "numero": 5906, "cidade": "Curitiba", "estado": "SP" },
+  { "cep": "69010-050", "logradouro": "Estrada Velha", "bairro": "Icaraí", "numero": 8656, "cidade": "Manaus", "estado": "CE" },
+  { "cep": "24220-000", "logradouro": "Estrada Velha", "bairro": "Savassi", "numero": 186, "cidade": "Rio de Janeiro", "estado": "PR" },
+  { "cep": "50050-000", "logradouro": "Travessa das Palmeiras", "bairro": "Zona Norte", "numero": 2279, "cidade": "Recife", "estado": "SC" },
+  { "cep": "22041-001", "logradouro": "Avenida Brasil", "bairro": "Moema", "numero": 2184, "cidade": "Rio de Janeiro", "estado": "RJ" },
+  { "cep": "88010-000", "logradouro": "Travessa das Palmeiras", "bairro": "Moema", "numero": 7755, "cidade": "Florianópolis", "estado": "RS" },
+  { "cep": "69020-010", "logradouro": "Estrada Velha", "bairro": "Icaraí", "numero": 3036, "cidade": "Florianópolis", "estado": "AM" },
+  { "cep": "50060-000", "logradouro": "Rua XV de Novembro", "bairro": "Zona Norte", "numero": 2529, "cidade": "Recife", "estado": "BA" },
+  { "cep": "80020-000", "logradouro": "Rua das Laranjeiras", "bairro": "Vila Mariana", "numero": 3454, "cidade": "Curitiba", "estado": "MG" },
+  { "cep": "90020-000", "logradouro": "Avenida Atlântica", "bairro": "Icaraí", "numero": 1113, "cidade": "Porto Alegre", "estado": "MG" },
+  { "cep": "01310-200", "logradouro": "Rua das Acácias", "bairro": "Boa Viagem", "numero": 5350, "cidade": "São Paulo", "estado": "PE" },
+  { "cep": "88015-000", "logradouro": "Rua das Laranjeiras", "bairro": "Copacabana", "numero": 2236, "cidade": "Florianópolis", "estado": "RJ" },
+  { "cep": "88020-000", "logradouro": "Rua do Sol", "bairro": "Savassi", "numero": 3584, "cidade": "Florianópolis", "estado": "RS" },
+  { "cep": "50070-000", "logradouro": "Alameda Santos", "bairro": "Boa Viagem", "numero": 326, "cidade": "Recife", "estado": "RJ" },
+  { "cep": "30110-000", "logradouro": "Rua XV de Novembro", "bairro": "Jardim Primavera", "numero": 5258, "cidade": "Belo Horizonte", "estado": "BA" }
+]
