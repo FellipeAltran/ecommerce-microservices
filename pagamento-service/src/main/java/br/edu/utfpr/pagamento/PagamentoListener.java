@@ -34,16 +34,16 @@ public class PagamentoListener {
         logger.info("Pagamento processado com sucesso. Total: R$ {}", total);
 
         logger.info("Publicando resultado do pagamento em fila.email");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_EMAIL, criarEvento("resultado-pagamento"));
+        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_EMAIL, criarEvento("resultado-pagamento", pedido));
 
         logger.info("Publicando em fila.fiscal");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_FISCAL, criarEvento("gerar-nota"));
+        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_FISCAL, criarEvento("gerar-nota", pedido));
 
         logger.info("Publicando em fila.estoque para baixar estoque");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_ESTOQUE, criarEvento("baixar-estoque"));
+        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_ESTOQUE, criarEvento("baixar-estoque", pedido));
 
         logger.info("Publicando em fila.entrega");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_ENTREGA, criarEvento("disponibilizar"));
+        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_ENTREGA, criarEvento("disponibilizar", pedido));
     }
 
     private double calcularTotal(Map<String, Object> pedido) {
@@ -61,8 +61,8 @@ public class PagamentoListener {
         return total;
     }
 
-    private Map<String, Object> criarEvento(String tipo) {
-        Map<String, Object> evento = new HashMap<>();
+    private Map<String, Object> criarEvento(String tipo, Map<String, Object> pedido) {
+        Map<String, Object> evento = new HashMap<>(pedido);
         evento.put("tipoEvento", tipo);
         return evento;
     }

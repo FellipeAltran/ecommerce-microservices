@@ -11,6 +11,12 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMQConfig {
 
     public static final String FILA_ESTOQUE = "fila.estoque";
+    public static final String FILA_COMPRA_CONCLUIDA = "fila.compra.concluida";
+
+    @Bean
+    public Queue filaCompraConcluida() {
+        return new Queue(FILA_COMPRA_CONCLUIDA, true);
+    }
 
     @Bean
     public Queue filaEstoque() {
