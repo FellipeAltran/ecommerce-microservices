@@ -2,11 +2,10 @@ package br.edu.utfpr.lojaweb;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -21,10 +20,14 @@ public class LojaController {
     private static final String CEP_URL = "http://localhost:8082/cep";
 
     @Autowired
-    private RabbitTemplate rabbitTemplate;
+    private MongoTemplate mongoTemplate;
 
     @Autowired
     private RestTemplate restTemplate;
+
+    public RestTemplate restTemplate() {
+        return new RestTemplate();
+    }
 
     @GetMapping("/catalogo")
     public Object catalogo() {
@@ -44,15 +47,15 @@ public class LojaController {
 
     @PostMapping("/comprar")
     public String comprar(@RequestBody Map<String, Object> pedido) {
-        logger.info("Compra confirmada pelo usuário");
+        logger.info("Compra confirmada pelo usuário. Salvando pedido no MongoDB...");
 
-        Map<String, Object> emailConfirmacao = new HashMap<>(pedido);
-        emailConfirmacao.put("tipoEvento", "confirmacao-compra");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_EMAIL, emailConfirmacao);
-        logger.info("Email de confirmação de compra publicado na fila.email");
+        Map<String, Object> documento = new HashMap<>();
+        documento.put("status", "PENDENTE");
+        documento.put("dados", pedido);
 
-        rabbitTemplate.convertAndSend(RabbitMQConfig.FILA_PAGAMENTO, pedido);
-        logger.info("Pedido publicado na fila.pagamento");
-        return "Compra recebida! Processando pagamento";
+        mongoTemplate.save(documento, "pedidos");
+        logger.info("Pedido salvo no MongoDB com status PENDENTE");
+
+        return "Compra recebida! Processando pagamento...";
     }
 }
