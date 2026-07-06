@@ -69,6 +69,16 @@
             "projectName": "loja-web",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-GerenciadorEventosApplication<gerenciador-eventos>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "br.edu.utfpr.gerenciador.GerenciadorEventosApplication",
+            "projectName": "gerenciador-eventos",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

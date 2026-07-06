@@ -25,6 +25,7 @@
         <module>pagamento-service</module>
         <module>entrega-service</module>
         <module>fiscal-service</module>
+        <module>gerenciador-eventos</module>
     </modules>
 
     <properties>
